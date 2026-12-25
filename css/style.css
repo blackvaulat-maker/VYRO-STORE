@@ -1,0 +1,698 @@
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#000;font:16px/1.5 system-ui,sans-serif}a{color:inherit}h1,h2,h3,.logo{font-family:Syne,sans-serif;line-height:1.1;overflow-wrap:anywhere}h3{font-size:1rem}img{max-width:100%;height:auto}
+.bar,footer{background:#000;color:#fff;padding:8px 16px;text-align:center}header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 12px;border-bottom:1px solid #c9cbce}.logo{font-size:1.5rem;font-weight:800;letter-spacing:.1em;text-decoration:none;margin-right:auto}
+nav{display:none;width:100%;order:9}nav.open{display:grid}nav a{padding:10px 0}#search{display:flex;width:100%}#search input{flex:1;min-width:0}
+main{max-width:1100px;margin:auto;padding:16px;min-height:60vh}footer{padding:32px 16px 90px}footer a{display:inline-block;margin:8px}
+button,.btn{display:inline-block;min-height:44px;padding:9px 14px;margin:4px 0;border:1px solid #000;background:#000;color:#fff;font:inherit;cursor:pointer;text-decoration:none}input,select{display:block;width:100%;min-height:44px;font:inherit;padding:6px}label{display:block;margin:6px 0;min-width:0}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;background:#000;color:#fff;margin:-16px -16px 16px;padding:24px 16px;gap:12px}.hero h1{font-size:clamp(1.5rem,7vw,5rem);color:#c9cbce}.hero .btn{background:#fff;color:#000}
+.banners{display:grid;gap:8px}.banners a,.promo{display:block;padding:36px 16px;background:#c9cbce;font:700 1.4rem Syne,sans-serif}.promo{background:#000;color:#fff;margin-top:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:16px 10px}article img{display:block;width:100%}s{color:#555}.off{background:#c9cbce;padding:0 4px;font-size:.85rem}
+#filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 8px;margin-bottom:16px}
+.pd{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}#stage{overflow:hidden}#main{display:block;width:100%;cursor:zoom-in}#main.zoom{transform:scale(2);cursor:zoom-out}.thumbs{display:flex;gap:8px}.thumbs button{padding:0}
+fieldset{border:0;padding:0}.chip{display:inline-block;margin-right:6px}.chip input{position:absolute;opacity:0;width:1px}.chip span{display:block;min-width:44px;padding:9px;text-align:center;border:1px solid #000}.chip :checked+span{background:#000;color:#fff}.chip :focus-visible+span{outline:3px solid #888}
+.row{display:flex;gap:12px;border-bottom:1px solid #ccc;padding:12px 0}.row img{height:90px}.row select{display:inline-block;width:auto}
+#wa{position:fixed;right:12px;bottom:12px;background:#000;color:#fff;border:1px solid #bbb;padding:12px 16px;border-radius:30px}#toast{position:fixed;left:12px;bottom:72px;background:#000;color:#fff;padding:10px;display:none}#toast.on{display:block}
+@media(min-width:800px){header>button{display:none}nav{display:flex;gap:16px;width:auto;order:0}#search{width:220px}.banners{grid-template-columns:repeat(3,1fr)}.pd{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#filters{grid-template-columns:repeat(5,minmax(0,1fr))}}
+
+/* VYRO mobile improvements */
+@media(max-width:799px){
+  header{gap:8px;padding:10px}
+  header .logo{font-size:1.6rem}
+  header>a:not(.logo){font-size:13px}
+  nav.open{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px}
+  nav a{padding:9px 4px;border-bottom:1px solid #eee}
+  #search{width:100%}
+  .hero{grid-template-columns:1fr;margin:-16px -16px 16px;padding:22px 16px;gap:16px}
+  .hero h1{font-size:clamp(2rem,10vw,3.5rem);margin:8px 0}
+  .hero img{width:100%;height:280px;object-fit:contain;background:#111}
+  .banners{grid-template-columns:1fr}
+  .banners a{padding:20px 14px;font-size:1.15rem}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+  article{min-width:0}
+  article img{width:100%;aspect-ratio:3/4;object-fit:cover}
+  article h3{font-size:14px}
+  main{padding:12px;overflow:hidden}
+}
+
+
+/* ===== VYRO PREMIUM RESPONSIVE DESIGN ===== */
+:root{--ink:#080808;--muted:#777;--line:#e8e8e8;--soft:#f3f3f3}
+html{scroll-behavior:smooth}
+body{background:#fff;color:var(--ink);font-family:system-ui,-apple-system,sans-serif}
+button,.btn{transition:background .2s,color .2s,transform .2s}
+button:disabled{opacity:.4;cursor:not-allowed}
+header{position:relative;background:#fff;z-index:20}
+.logo{letter-spacing:.16em}
+main{max-width:1240px}
+.home-section{margin:34px 0 42px}
+.home-section h2{font-size:clamp(1.35rem,3vw,2rem);letter-spacing:-.04em;margin:0 0 18px}
+.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 18px}
+article{min-width:0}
+article>a{text-decoration:none}
+article img{width:100%;aspect-ratio:4/5;object-fit:contain;background:#f3f3f3}
+article h3{font-size:15px;line-height:1.35;margin:10px 0 5px;font-weight:600}
+article p{margin:7px 0;font-size:14px}
+article button{width:100%;font-size:13px;letter-spacing:.03em}
+.hero{min-height:390px;padding:35px 30px;overflow:hidden}
+.hero h1{font-size:clamp(2.5rem,6vw,5.5rem);letter-spacing:-.055em}
+.hero p{color:#c7c7c7}
+.hero-kicker,.brand-note>span{font-size:11px;letter-spacing:.2em;color:#999;font-weight:700}
+.hero img{height:340px;object-fit:contain;background:#101010}
+.hero .btn{font-weight:700;padding:12px 20px}
+.banners{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0}
+.banners a{position:relative;background:#ededed;padding:25px 18px;font-size:1rem;text-decoration:none}
+.banners a span{float:right}
+.promo{display:flex;flex-direction:column;gap:10px;padding:28px;margin:32px 0}
+.promo span,.promo small{font:600 11px system-ui;letter-spacing:.18em;color:#aaa}
+.promo strong{font:700 clamp(1.4rem,4vw,2.4rem) Syne,sans-serif}
+.home-all{display:block;text-align:center;padding:15px;margin:30px 0}
+.brand-note{background:#f3f3f3;padding:30px;margin-top:42px}
+.brand-note h2{font-size:2rem;margin:12px 0}
+.brand-note p,.help-section p{color:#666}
+.help-section{padding:25px 0 35px}
+footer{padding:40px 16px 90px}
+#wa{z-index:30}
+#filters{align-items:end}
+#stage{background:#f4f4f4}
+#main{aspect-ratio:4/5;object-fit:contain}
+.thumbs button img{width:64px;height:80px;object-fit:contain}
+@media(max-width:799px){
+ body{font-size:14px}
+ header{position:sticky;top:0;gap:7px;padding:9px 12px;box-shadow:0 2px 12px #0000000a}
+ header .logo{font-size:1.55rem}
+ header>a:not(.logo){font-size:12px;text-decoration:none}
+ header>button{min-width:40px;width:40px;padding:6px}
+ nav.open{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;padding:8px 4px}
+ nav a{font-size:13px;text-decoration:none;border-bottom:1px solid var(--line)}
+ #search{width:100%;order:10;margin-top:2px}
+ #search input{border:1px solid #ddd}
+ main{padding:12px;overflow:visible}
+ .hero{grid-template-columns:1fr;margin:-12px -12px 22px;padding:28px 18px 18px;gap:18px;min-height:0}
+ .hero h1{font-size:clamp(2.5rem,11vw,3.5rem);margin:12px 0;line-height:.98}
+ .hero p{font-size:13px}
+ .hero img{height:auto;max-height:280px;width:100%;aspect-ratio:4/3;object-fit:contain}
+ .hero .btn{min-height:44px}
+ .banners{grid-template-columns:1fr;gap:8px;margin:18px 0 30px}
+ .banners a{padding:17px 15px;font-size:14px}
+ .home-section{margin:30px 0 36px}
+ .home-section h2{font-size:1.45rem;margin-bottom:15px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}
+ article{min-width:0;background:#fff}
+ article img{width:100%;aspect-ratio:4/5;object-fit:contain;background:#f3f3f3}
+ article h3{font-size:13px;line-height:1.35;margin:9px 0 4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:35px}
+ article p{font-size:14px;margin:7px 0}
+ article button{width:100%;min-height:40px;font-size:12px;margin-top:5px}
+ .promo{padding:24px 18px;margin:28px 0}
+ .promo strong{font-size:1.6rem}
+ .brand-note{padding:24px 18px;margin-top:35px}
+ .brand-note h2{font-size:1.8rem}
+ .help-section{padding:20px 0 30px}
+ footer{padding:32px 12px 100px}
+ footer a{font-size:12px;margin:7px 5px}
+ #wa{right:12px;bottom:14px;font-size:12px;padding:10px 14px}
+ #filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .pd{gap:18px}
+ #main{aspect-ratio:4/5;object-fit:contain}
+ .thumbs{overflow-x:auto}
+}
+@media(min-width:800px){
+ .hero{border-radius:2px}
+ .banners a{min-height:82px}
+ article:hover img{transform:translateY(-3px);transition:transform .25s}
+}
+
+
+/* ===== VYRO SLIDER + NATURAL MOBILE TYPOGRAPHY ===== */
+.hero-slider{
+ position:relative;
+ width:100%;
+ height:340px;
+ overflow:hidden;
+ background:#101010;
+}
+.hero-slide{
+ position:absolute;
+ inset:0;
+ display:block;
+ opacity:0;
+ animation:vyroSlide 20s infinite;
+ animation-delay:calc(var(--slide)*-5s);
+}
+.hero-slide img{
+ width:100%;
+ height:100%;
+ object-fit:contain;
+ display:block;
+}
+.hero-slide span{
+ position:absolute;
+ left:12px;
+ right:12px;
+ bottom:12px;
+ padding:10px 12px;
+ color:#fff;
+ background:#000b;
+ font-size:13px;
+ text-decoration:none;
+}
+@keyframes vyroSlide{
+ 0%,19%{opacity:1}
+ 24%,100%{opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-slide{animation:none;opacity:0}
+ .hero-slide:first-child{opacity:1}
+}
+article>a{text-decoration:none!important;color:inherit}
+article h3{
+ font-size:14px!important;
+ line-height:1.4!important;
+ font-weight:600!important;
+ text-decoration:none!important;
+ min-height:39px;
+ margin:8px 0 4px!important;
+}
+article p{
+ font-size:15px!important;
+ line-height:1.4!important;
+ margin:7px 0!important;
+}
+article button{
+ width:auto!important;
+ min-width:88px;
+ min-height:38px!important;
+ padding:7px 12px!important;
+ font-size:12px!important;
+ font-weight:500!important;
+}
+@media(max-width:799px){
+ .hero-slider{height:auto;aspect-ratio:4/3}
+ .hero-slide span{font-size:11px;padding:8px 10px}
+ article h3{font-size:13px!important;min-height:37px}
+ article p{font-size:14px!important}
+ article button{font-size:12px!important}
+ .hero h1{font-size:clamp(2.2rem,9vw,3rem)}
+ .hero p{font-size:13px}
+ .banners a{font-size:13px}
+}
+
+
+
+/* ===== VYRO FINAL MOBILE EXPERIENCE ===== */
+@media (max-width:799px) {
+  html, body {
+    width:100%;
+    overflow-x:hidden;
+  }
+
+  header {
+    gap:7px;
+    padding:9px 10px;
+  }
+
+  header .logo {
+    font-size:1.55rem;
+    letter-spacing:.13em;
+  }
+
+  #search {
+    width:100%;
+    margin-top:5px;
+  }
+
+  #search input {
+    font-size:14px;
+    min-width:0;
+  }
+
+  main {
+    padding:12px;
+    overflow:visible;
+  }
+
+  .hero {
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:15px;
+    padding:24px 14px 15px;
+    margin:-12px -12px 20px;
+    min-height:0;
+  }
+
+  .hero h1 {
+    font-size:clamp(32px,9vw,43px);
+    line-height:1;
+    letter-spacing:-.045em;
+  }
+
+  .hero p {
+    font-size:14px;
+    line-height:1.5;
+  }
+
+  .hero-slider {
+    position:relative!important;
+    display:block!important;
+    width:100%!important;
+    height:auto!important;
+    aspect-ratio:4/3!important;
+    min-height:0!important;
+    overflow:hidden!important;
+    background:#101010;
+    isolation:isolate;
+  }
+
+  .hero-slide {
+    position:absolute!important;
+    inset:0!important;
+    display:block!important;
+    width:100%!important;
+    height:100%!important;
+    margin:0!important;
+    opacity:0;
+    animation:vyroMobileSlide 24s linear infinite!important;
+    animation-delay:calc(var(--slide)*-6s)!important;
+    animation-fill-mode:both!important;
+  }
+
+  .hero-slide img {
+    display:block!important;
+    width:100%!important;
+    height:100%!important;
+    object-fit:contain!important;
+    background:#101010;
+  }
+
+  .hero-slide span {
+    position:absolute;
+    left:8px;
+    right:8px;
+    bottom:8px;
+    padding:8px 10px;
+    font-size:12px;
+    line-height:1.3;
+    background:#000c;
+    color:#fff;
+  }
+
+  .banners {
+    display:grid;
+    grid-template-columns:1fr;
+    gap:9px;
+    margin:20px 0 28px;
+  }
+
+  .banners a {
+    padding:17px 14px;
+    font-size:14px;
+    min-height:0;
+  }
+
+  .home-section {
+    margin:28px 0 34px;
+  }
+
+  .home-section h2 {
+    font-size:22px;
+    line-height:1.2;
+    margin-bottom:14px;
+  }
+
+  .grid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:22px 12px;
+  }
+
+  article {
+    min-width:0;
+  }
+
+  article img {
+    display:block;
+    width:100%;
+    aspect-ratio:4/5;
+    object-fit:contain;
+    background:#f3f3f3;
+  }
+
+  article h3 {
+    font-size:14px!important;
+    line-height:1.4!important;
+    min-height:0!important;
+    margin:9px 0 5px!important;
+    font-weight:600!important;
+    overflow-wrap:anywhere;
+  }
+
+  article p {
+    font-size:15px!important;
+    margin:7px 0!important;
+    line-height:1.4!important;
+  }
+
+  article button {
+    min-width:78px!important;
+    min-height:36px!important;
+    padding:6px 11px!important;
+    font-size:12px!important;
+  }
+
+  .promo {
+    padding:22px 16px;
+    margin:26px 0;
+  }
+
+  .promo strong {
+    font-size:24px;
+    line-height:1.2;
+  }
+
+  .brand-note {
+    padding:22px 16px;
+    margin-top:30px;
+  }
+
+  .brand-note h2 {
+    font-size:25px;
+  }
+
+  .help-section {
+    padding:20px 0 30px;
+  }
+
+  footer {
+    padding:30px 12px 85px;
+  }
+
+  #wa {
+    right:12px;
+    bottom:14px;
+    padding:10px 15px;
+    font-size:13px;
+  }
+}
+
+@keyframes vyroMobileSlide {
+  0%,19% { opacity:1; }
+  24%,100% { opacity:0; }
+}
+
+
+
+/* ===== VYRO ONE-PATCH MOBILE REPAIR ===== */
+@media (max-width: 799px) {
+  html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden !important;
+  }
+
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 12px;
+  }
+  header .logo {
+    font-size: 1.4rem;
+    letter-spacing: .1em;
+  }
+  #search {
+    width: 100%;
+    max-width: 100%;
+    margin: 4px 0 0;
+  }
+  #search input {
+    width: 100%;
+    min-width: 0;
+    font-size: 14px;
+  }
+
+  main {
+    padding: 12px !important;
+    overflow: visible !important;
+  }
+
+  .hero {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 14px !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 25px 14px 14px !important;
+    margin: -12px -12px 18px !important;
+    overflow: visible !important;
+  }
+  .hero > div:first-child {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+  .hero h1 {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    white-space: normal !important;
+    overflow-wrap: normal !important;
+    font-size: clamp(34px, 10vw, 46px) !important;
+    line-height: 1.04 !important;
+    letter-spacing: -.045em !important;
+    margin: 0 0 12px !important;
+  }
+  .hero p {
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+    margin: 10px 0 16px !important;
+  }
+  .hero .btn {
+    display: inline-flex !important;
+    align-items: center;
+    min-height: 44px;
+    padding: 10px 16px !important;
+    font-size: 14px !important;
+  }
+
+  .hero-slider {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 4 / 3 !important;
+    min-height: 0 !important;
+    max-height: 270px !important;
+    overflow: hidden !important;
+    isolation: isolate;
+    background: #101010 !important;
+  }
+  .hero-slide {
+    position: absolute !important;
+    inset: 0 !important;
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    opacity:0;
+    animation: vyroMobileSlide 24s linear infinite !important;
+    animation-delay: calc(var(--slide) * -6s) !important;
+  }
+  .hero-slide img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    background: #101010 !important;
+  }
+  .hero-slide span {
+    left: 8px !important;
+    right: 8px !important;
+    bottom: 8px !important;
+    padding: 7px 9px !important;
+    font-size: 11px !important;
+    line-height: 1.3 !important;
+  }
+
+  .banners {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 9px !important;
+    margin: 16px 0 25px !important;
+  }
+  .banners a {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 0 !important;
+    min-height: 76px !important;
+    padding: 12px 8px !important;
+    font-size: 14px !important;
+    line-height: 1.3 !important;
+    text-align: center !important;
+  }
+  .banners a:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .home-section {
+    margin: 24px 0 30px !important;
+  }
+  .home-section h2 {
+    font-size: 22px !important;
+    line-height: 1.2 !important;
+    margin: 0 0 14px !important;
+  }
+  .grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 20px 11px !important;
+    width: 100% !important;
+  }
+  .grid > * {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  article {
+    min-width: 0 !important;
+    overflow: hidden;
+  }
+  article img {
+    display: block !important;
+    width: 100% !important;
+    aspect-ratio: 4 / 5 !important;
+    object-fit: contain !important;
+    background: #f2f2f2 !important;
+  }
+  article h3 {
+    font-size: 13px !important;
+    line-height: 1.35 !important;
+    min-height: 0 !important;
+    margin: 8px 0 5px !important;
+    overflow-wrap: anywhere !important;
+  }
+  article p {
+    font-size: 14px !important;
+    line-height: 1.35 !important;
+    margin: 5px 0 !important;
+  }
+  article button {
+    min-height: 34px !important;
+    min-width: 0 !important;
+    padding: 6px 10px !important;
+    font-size: 11px !important;
+  }
+
+  .banners, .home-section, .promo, .brand-note {
+    max-width: 100% !important;
+  }
+  .promo {
+    padding: 20px 14px !important;
+    margin: 22px 0 !important;
+  }
+  .promo strong {
+    font-size: 23px !important;
+  }
+  .brand-note {
+    padding: 20px 14px !important;
+  }
+  footer {
+    padding: 28px 12px 85px !important;
+  }
+  #wa {
+    right: 12px !important;
+    bottom: 14px !important;
+    padding: 9px 13px !important;
+    font-size: 12px !important;
+  }
+}
+
+@keyframes vyroMobileSlide {
+  0%, 19% { opacity: 1; }
+  24%, 100% { opacity: 0; }
+}
+/* ===== END VYRO ONE-PATCH ===== */
+
+
+
+/* ===== VYRO SLIDER TIMING REPAIR ===== */
+@media (max-width:799px) {
+  .hero-slider {
+    position:relative!important;
+    display:block!important;
+    overflow:hidden!important;
+    isolation:isolate!important;
+  }
+  .hero-slide {
+    position:absolute!important;
+    inset:0!important;
+    opacity:0;
+    animation-name:vyroSliderRepair!important;
+    animation-duration:24s!important;
+    animation-timing-function:linear!important;
+    animation-iteration-count:infinite!important;
+    animation-delay:calc(var(--slide)*6s)!important;
+    animation-fill-mode:none!important;
+  }
+}
+@keyframes vyroSliderRepair {
+  0%,23% { opacity:1; }
+  24%,100% { opacity:0; }
+}
+/* ===== END SLIDER REPAIR ===== */
+
+
+
+/* ===== VYRO PREMIUM HOME FINISH ===== */
+@media(max-width:799px){
+ .hero{padding:30px 17px 17px!important;gap:17px!important}
+ .hero-kicker{font-size:10px!important;font-weight:700!important;letter-spacing:.24em!important;color:#b9b9b9!important;margin-bottom:13px!important}
+ .hero h1{font-size:clamp(39px,11vw,51px)!important;font-weight:850!important;letter-spacing:-.055em!important;line-height:.99!important;text-transform:uppercase!important;color:#fff!important;margin-bottom:15px!important}
+ .hero p{max-width:310px!important;color:#c5c5c5!important;font-size:14px!important;line-height:1.65!important;letter-spacing:.015em!important}
+ .hero .btn{min-height:48px!important;padding:13px 19px!important;font-size:13px!important;font-weight:700!important;letter-spacing:.025em!important;border:1px solid #fff!important}
+ .banners{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;margin:19px 0 32px!important}
+ .banners a{min-height:88px!important;padding:14px 9px!important;background:#f1f1f1!important;border:1px solid #e5e5e5!important;color:#111!important;font-size:12px!important;font-weight:800!important;letter-spacing:.07em!important;line-height:1.5!important;text-transform:uppercase!important;text-align:center!important}
+ .home-section{margin:30px 0 36px!important}
+ .home-section h2{position:relative!important;font-size:23px!important;font-weight:800!important;letter-spacing:-.045em!important;line-height:1.2!important;color:#111!important;margin:0 0 18px!important;padding-bottom:11px!important}
+ .home-section h2:after{content:""!important;display:block!important;width:34px!important;height:3px!important;background:#111!important;position:absolute!important;left:0!important;bottom:0!important}
+ article h3{font-size:13px!important;font-weight:650!important;line-height:1.45!important;letter-spacing:-.015em!important;color:#171717!important}
+ article p{font-size:15px!important;font-weight:750!important;letter-spacing:-.02em!important;color:#111!important}
+}
+/* ===== END PREMIUM HOME FINISH ===== */
+
+
+
+/* ===== VYRO REFINED HOME HEADINGS ===== */
+@media(max-width:799px){
+ .banners a{
+   min-height:70px!important;
+   padding:10px 7px!important;
+   font-size:10.5px!important;
+   font-weight:700!important;
+   letter-spacing:.045em!important;
+   line-height:1.4!important;
+ }
+ .banners a span{
+   font-size:11px!important;
+ }
+ .home-section h2{
+   font-size:19px!important;
+   font-weight:700!important;
+   letter-spacing:-.025em!important;
+   line-height:1.3!important;
+   padding-bottom:9px!important;
+   margin-bottom:15px!important;
+ }
+}
+/* ===== END REFINED HEADINGS ===== */
+
+/* VYRO delivery form */
+#order{max-width:620px;margin:18px 0;padding:16px;border:1px solid #ddd}
+#order label{margin:12px 0;font-weight:600}
+#order input:not([type=hidden]){margin-top:5px;border:1px solid #bbb;border-radius:3px;padding:10px}
+#order button{width:100%;margin-top:10px}
+#location-status{font-size:13px;color:#555}
+#err{color:#b00020;font-weight:600}

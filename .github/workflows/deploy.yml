@@ -1,0 +1,16 @@
+name: Deploy
+on: {push: {branches: [main]}}
+permissions: {contents: read, pages: write, id-token: write}
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: {name: github-pages}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          U="https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/"
+          echo "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\"><url><loc>$U</loc></url></urlset>" > sitemap.xml
+          echo "Sitemap: ${U}sitemap.xml" >> robots.txt
+      - uses: actions/upload-pages-artifact@v3
+        with: {path: .}
+      - uses: actions/deploy-pages@v4
